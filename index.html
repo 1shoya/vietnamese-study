@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>越南語練習本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 親切、耐心的家教，一頁一頁陪你練。
+   IDEA: 越南小學生的「vở ô li」方格練習本，用紫墨水書寫。
+   PICTURE: 畫在方格紙上的六個聲調音高曲線，點一下就念給你聽。
+   COLOUR and TYPE: 紙白＋紫墨水，淡藍格線、紅色邊線當重點；Be Vietnam Pro 寫越文，Noto Sans TC 寫中文。
+   LAYOUT: 頂部頁籤；每頁上方是可操作的練習本身，下方是清單。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf4,#15132a);--paper:light-dark(#ffffff,#1d1a36);--ink:light-dark(#22183f,#ece8f8);
+--soft:light-dark(#5b5378,#b6aed6);--grid:light-dark(#dbe3f4,#2b2850);--ink2:light-dark(#4b2a8c,#c3a8ff);
+--red:light-dark(#cf2f3a,#ff6b74);--ok:light-dark(#1d7a4c,#5fd69a);--warn:light-dark(#b8620a,#ffb259);
+--line:light-dark(#e6e2d6,#34305a);--chip:light-dark(#efeaf9,#2a2650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.vi{font-family:"Be Vietnam Pro","Noto Sans TC",sans-serif}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--ink2);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:800;font-size:19px;white-space:nowrap}
+.brand span{font-family:"Be Vietnam Pro";font-weight:600;opacity:.8;font-size:14px;margin-left:6px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px}
+nav a[aria-current=page]{background:rgba(255,255,255,.2)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.notebook{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-left:4px solid var(--red);border-radius:14px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(40,20,90,.35)}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+h2{font-size:26px;font-weight:800}h3{font-size:19px}
+p{margin:.3em 0 .8em;max-width:70ch}
+.muted{color:var(--soft)}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink2);background:transparent;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.pri{background:var(--ink2);color:var(--paper)}
+button.ic{min-width:44px;padding:0 10px;justify-content:center;border-color:var(--line)}
+button.ic svg{width:20px;height:20px}
+button.on{background:var(--chip)}
+button:disabled{opacity:.45;cursor:default}
+button,.btn,[data-word]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.96)}
+button.busy{background:var(--ink2)!important;color:var(--paper)!important;border-color:var(--ink2)!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;border-color:var(--line);color:var(--ink)}
+.chips button.on{background:var(--ink2);color:var(--paper);border-color:var(--ink2)}
+input[type=search],select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px;margin-top:14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.item .w{font-size:21px;font-weight:600;color:var(--ink2)}
+.item .z{font-size:15px}.item .n{font-size:13px;color:var(--soft);grid-column:1/-1}
+.item .acts{display:flex;gap:6px;grid-row:1/3;grid-column:2}
+.pill{font-size:13px;padding:1px 8px;border-radius:99px;background:var(--chip);color:var(--soft);white-space:nowrap}
+.pill.good{color:var(--ok)}.pill.mid{color:var(--warn)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tonekeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tonekeys button{flex-direction:column;align-items:flex-start;gap:0;border-color:var(--line);color:var(--ink);padding:8px 12px;text-align:left}
+.tonekeys b{font-family:"Be Vietnam Pro";font-size:22px}
+.stat{font-size:clamp(36px,6vw,56px);font-weight:800;line-height:1;color:var(--ink2)}
+.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink2)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mods a{color:inherit;text-decoration:none;display:block}
+.mods .card:hover{border-color:var(--ink2)}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.alpha button{flex-direction:column;align-items:flex-start;gap:2px;border-color:var(--line);color:var(--ink);text-align:left;height:100%}
+.alpha b{font-family:"Be Vietnam Pro";font-size:26px;color:var(--ink2)}
+.alpha small{font-size:13px;color:var(--soft);font-weight:400}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.dlg{background:var(--paper);border:0;border-radius:14px;padding:0;color:var(--ink);width:min(560px,94vw);margin:auto}
+.dlg::backdrop{background:rgba(20,10,50,.5)}
+.bubble{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.who{font-weight:800;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--ink2);font-size:14px}
+.bubble.B .who{background:var(--red);color:#fff}
+.bubble .w{font-size:19px;font-weight:600}
+.hidezh .bubble .z{filter:blur(6px)}.hidezh .bubble .z:hover{filter:none}
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px;gap:6px}
+.flash .big{font-size:clamp(30px,6vw,50px);font-weight:800;color:var(--ink2);line-height:1.15}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grades button{flex-direction:column;gap:0;justify-content:center}
+.grades small{font-weight:400;font-size:13px;opacity:.8}
+.syl{display:inline-block;font-family:"Be Vietnam Pro";font-size:26px;font-weight:700;padding:2px 8px;border-radius:8px;margin:2px}
+.syl.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.syl.tone{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.syl.bad{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.score{font-size:52px;font-weight:800;line-height:1}
+.note{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:14px}
+.hidden{display:none!important}
+.view{display:none}.view.on{display:block}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--red) 25%,transparent)}}
+.rec{animation:pulse 1.2s infinite;border-color:var(--red)!important;color:var(--red)!important}
+@media (prefers-reduced-motion:reduce){.rec{animation:none}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}.tonekeys{grid-template-columns:repeat(2,minmax(0,1fr))}.grades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.brand span{display:none}nav{flex-basis:100%}header .wrap{gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">越南語練習本<span class="vi">Vở tiếng Việt</span></div>
+<nav id="nav">
+<a href="#home">首頁</a><a href="#sounds">發音基礎</a><a href="#daily">日常單詞</a><a href="#talk">生活會話</a><a href="#travel">旅遊單詞</a><a href="#review">記憶卡複習</a>
+</nav></div></header>
+
+<main>
+<!-- 首頁 -->
+<section class="view band" id="v-home"><div class="wrap">
+<div class="grid2">
+ <div class="card" style="display:flex;flex-direction:column;gap:12px">
+  <h1>今天從這裡開始</h1>
+  <p class="muted">每天用記憶卡複習 10–15 分鐘，每個字都可以按喇叭聽、按麥克風跟讀檢測。進度存在這台裝置的瀏覽器裡。</p>
+  <div class="row" style="gap:28px">
+   <div><div class="stat" id="hDue">0</div><div class="small muted">待複習</div></div>
+   <div><div class="stat" id="hNew">0</div><div class="small muted">今日新卡</div></div>
+   <div><div class="stat" id="hStreak">0</div><div class="small muted">連續天數</div></div>
+  </div>
+  <div class="row"><a class="btn" href="#review" style="background:var(--ink2);color:var(--paper)">開始複習</a><a class="btn" href="#sounds">先學六個聲調</a></div>
+  <div id="hBars" style="display:grid;gap:8px"></div>
+ </div>
+ <div class="notebook" style="padding:16px">
+  <h3>六個聲調：點曲線或下方按鈕聽 <span class="vi">ma</span></h3>
+  <div class="fig" id="toneFig"><svg id="toneSvg" role="img" aria-label="越南語六聲調音高曲線圖"></svg></div>
+  <div class="tonekeys" id="toneKeys"></div>
+ </div>
+</div>
+<h2 style="margin-top:32px">建議學習順序</h2>
+<div class="mods">
+ <a href="#sounds"><div class="card"><h3>1. 發音基礎</h3><p class="small muted">字母、母音、子音、六聲調與入門招呼語。先把聲調耳朵練起來。</p></div></a>
+ <a href="#daily"><div class="card"><h3>2. 日常單詞</h3><p class="small muted">數字、稱謂、家人、時間、動詞、形容詞、食物、顏色。</p></div></a>
+ <a href="#talk"><div class="card"><h3>3. 生活會話</h3><p class="small muted">打招呼、自我介紹、點餐、購物殺價、問路、叫車等情境對話。</p></div></a>
+ <a href="#travel"><div class="card"><h3>4. 旅遊單詞</h3><p class="small muted">交通、住宿、方向、用餐、購物付款與緊急狀況。</p></div></a>
+</div>
+<div class="note" style="margin-top:20px" id="envNote"></div>
+</div></section>
+
+<!-- 發音基礎 -->
+<section class="view band" id="v-sounds"><div class="wrap">
+<h1>發音基礎</h1>
+<p class="muted">本站以北部（河內）標準音為主，南部（胡志明市）差異會另外標註。中文注音只是近似提示，請以聽到的聲音為準。</p>
+<div class="grid2">
+ <div class="card">
+  <h2>聲調聽力測驗</h2>
+  <p class="small muted">按「出題」聽一個音，選出它是哪個聲調。</p>
+  <div class="row"><button class="pri" id="tqGo">出題</button><button id="tqAgain" disabled>再聽一次</button><span class="pill" id="tqScore">0 / 0</span></div>
+  <div class="tonekeys" id="tqKeys"></div>
+  <p id="tqMsg" style="min-height:1.6em;font-weight:600"></p>
+ </div>
+ <div class="card">
+  <h2>六聲調一覽</h2>
+  <table class="stack"><thead><tr><th>聲調</th><th>例字</th><th>怎麼念</th></tr></thead><tbody id="toneTable"></tbody></table>
+ </div>
+</div>
+<h2 style="margin-top:32px">29 個字母（點一下聽例字）</h2>
+<div class="alpha" id="alpha"></div>
+<h2 style="margin-top:32px">複合子音</h2>
+<div class="alpha" id="digraph"></div>
+<div class="grid2" style="margin-top:32px">
+ <div class="card"><h2>字尾子音</h2><div class="alpha" id="finals" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div>
+ <p class="small muted" style="margin-top:10px">字尾 -p、-t、-c、-ch 只念到嘴型、不爆破出來，而且只能配銳聲（´）或重聲（.）。-ong、-ông、-ung 結尾時嘴唇要閉起來。</p></div>
+ <div class="card"><h2>拼寫規則</h2>
+ <ul style="padding-left:1.2em;margin:0">
+ <li><b class="vi">k</b> 只出現在 i、e、ê、y 前面（kem、kia）；其他用 <b class="vi">c</b>（cá、cô）。</li>
+ <li><b class="vi">gh</b>、<b class="vi">ngh</b> 用在 i、e、ê 前面（ghế 椅子、nghe 聽）。</li>
+ <li><b class="vi">q</b> 一定跟 u 一起：<b class="vi">qu</b> = 「ㄍㄨ」（quà 禮物）。</li>
+ <li>聲調符號標在主要母音上，例如 <span class="vi">hòa / hoà</span> 兩種寫法都常見。</li>
+ <li>北部（河內）的 ch／tr、s／x 都不捲舌，d／gi／r 都念 [z]；請不要把中文的捲舌習慣帶進來。</li>
+ <li>南部 hỏi（問聲）和 ngã（跌聲）合併；d、gi、v 都接近 y 的音（dạ 聽起來像 ya）；尾音 -n／-ng、-t／-c 常不分。</li>
+ </ul></div>
+</div>
+<h2 style="margin-top:32px">入門字與聲調字組</h2>
+<div id="basicWords"></div>
+</div></section>
+
+<!-- 日常、旅遊 -->
+<section class="view band" id="v-daily"><div class="wrap"><h1>日常單詞</h1><div id="dailyBox"></div></div></section>
+<section class="view band" id="v-travel"><div class="wrap"><h1>旅遊單詞</h1><div id="travelBox"></div>
+<div class="note" style="margin-top:18px">越南緊急電話：公安（警察）113、消防 114、救護車 115。</div></div></section>
+
+<!-- 會話 -->
+<section class="view band" id="v-talk"><div class="wrap">
+<h1>生活會話</h1>
+<div class="row" style="margin-bottom:12px"><button id="zhToggle">隱藏中文（自我測驗）</button><button id="talkPractice">用會話句子做記憶卡</button></div>
+<div class="grid2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+ <div id="talkBox" style="display:grid;gap:14px"></div>
+ <div style="display:grid;gap:14px;align-content:start">
+  <div class="card"><h3>稱呼：越南語沒有固定的「你、我」</h3>
+  <p class="small">對方比你年長的男性叫 <b class="vi">anh</b>、女性叫 <b class="vi">chị</b>，比你小的叫 <b class="vi">em</b>，長輩叫 <b class="vi">chú</b>（叔）、<b class="vi">cô</b>（姑）、<b class="vi">ông</b>、<b class="vi">bà</b>。自稱也跟著變：對哥哥姊姊自稱 em。不確定時用 <b class="vi">tôi / bạn</b> 最安全。</p></div>
+  <div class="card"><h3>常用句尾詞</h3>
+  <table><tbody>
+  <tr><td class="vi"><b>ạ</b></td><td>放句尾表示禮貌、尊敬（對長輩、客人）</td></tr>
+  <tr><td class="vi"><b>nhé</b></td><td>「喔、吧」，語氣柔和的提醒或提議</td></tr>
+  <tr><td class="vi"><b>ơi</b></td><td>叫人時放在稱呼後：Em ơi! 「小姐／先生！」</td></tr>
+  <tr><td class="vi"><b>không?</b></td><td>放句尾變成是非問句：Có xa không? 遠嗎？</td></tr>
+  <tr><td class="vi"><b>rồi</b></td><td>「了、已經」：Tôi ăn rồi. 我吃過了。</td></tr>
+  </tbody></table></div>
+ </div>
+</div>
+</div></section>
+
+<!-- 複習 -->
+<section class="view band" id="v-review"><div class="wrap">
+<h1 id="rvTitle">記憶卡複習</h1>
+<div class="grid2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+ <div>
+  <div class="notebook flash" id="flash"></div>
+  <div class="grades hidden" id="grades" style="margin-top:12px"></div>
+  <div class="row" style="margin-top:12px" id="flashBar"><button class="pri" id="flipBtn">翻面（空白鍵）</button></div>
+ </div>
+ <div class="card" style="display:grid;gap:12px;align-content:start">
+  <h3>複習設定</h3>
+  <label class="small">出題方式<br><select id="optDir"><option value="vz">看越文 → 想中文</option><option value="zv">看中文 → 說越文</option><option value="ear">只聽聲音 → 想意思</option></select></label>
+  <label class="small">每天新卡數量<br><select id="optNew"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+  <div class="small">納入的模組<div class="row" id="optMods" style="margin-top:6px"></div></div>
+  <label class="small">語音（選「本機」反應最快）<br><select id="optVoice" style="width:100%"></select></label>
+  <label class="small row"><input type="checkbox" id="optSlow"> 預設用慢速播放</label>
+  <p class="small muted" style="margin:0">評分方式：忘記（1 分鐘後再出）、困難、記得、簡單。答得越好，下次出現的間隔越長（間隔重複法）。鍵盤可用 1–4。</p>
+  <button id="resetBtn" style="border-color:var(--red);color:var(--red)">清除所有學習進度</button>
+  <p class="small" id="resetMsg"></p>
+ </div>
+</div>
+</div></section>
+</main>
+<div id="toast" class="hidden" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:92vw"></div>
+<footer>越南語練習本 · 第一版 · 單字與例句以北部標準音為主，並標示南部說法</footer>
+
+<!-- 發音檢測視窗 -->
+<dialog class="dlg" id="pron">
+ <div style="padding:20px;display:grid;gap:12px">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">跟讀發音檢測</h3><button class="ic" id="pClose" aria-label="關閉">✕</button></div>
+  <div><div class="vi" id="pTarget" style="font-size:32px;font-weight:800;color:var(--ink2);line-height:1.2"></div><div id="pZh" class="muted"></div></div>
+  <div class="row"><button id="pPlay">聽示範</button><button id="pSlow">慢速</button><button class="pri" id="pMic">按我開始說</button></div>
+  <div id="pState" class="small muted"></div>
+  <div id="pResult"></div>
+  <div style="border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px">
+   <div class="row" style="justify-content:space-between"><b>錄音比對聲調</b><span class="small"><span style="color:var(--ink2)">━ 示範</span>　<span style="color:var(--red)">━ 你</span></span></div>
+   <div class="fig" style="min-height:170px;background:var(--bg);border-radius:10px"><svg id="pitchSvg" aria-label="音高曲線比較"></svg></div>
+   <div class="row"><button id="recBtn">錄音比對</button><button id="recPlay" disabled>播放我的錄音</button><span id="recScore" class="pill"></span></div>
+   <div id="recMsg" class="small muted">先聽示範，再按「錄音比對」跟著說，兩條音高曲線越像，聲調就越接近。</div>
+  </div>
+  <p class="small muted" style="margin:0">原理：用瀏覽器的越南語語音辨識聽你說的內容，逐音節比對字母與聲調。綠色＝正確，橘色＝音對但聲調錯，紅色＝沒聽出來。辨識器會「猜」最像的詞，所以分數代表「越南人聽不聽得懂」，不是精密的音高分析。</p>
+ </div>
+</dialog>
+
+<script>
+{
+/* ========== 資料 ========== */
+const P=s=>s.trim().split('\n').map(l=>{const [vi,zh,n]=l.split('|').map(x=>x&&x.trim());return {vi,zh,n:n||''}});
+const TONES=[
+ {k:'ngang',zh:'平聲',mark:'不加符號（a）',ex:'ma',mean:'鬼',how:'中高音平穩延續，像國語一聲但稍低，放鬆不用力',c:'#4b2a8c',pts:[[0,3.6],[1,3.5]]},
+ {k:'huyền',zh:'玄聲（降聲）',mark:'ˋ（à）',ex:'mà',mean:'但是',how:'從中音柔和往下，降幅不大，收尾比問聲高',c:'#2a6fdb',pts:[[0,2.7],[1,1.8]]},
+ {k:'sắc',zh:'銳聲（升聲）',mark:'ˊ（á）',ex:'má',mean:'臉頰；（南部）媽媽',how:'前段先平，後半段往上揚，類似國語二聲',c:'#cf2f3a',pts:[[0,3],[.4,3.1],[1,4.5]]},
+ {k:'hỏi',zh:'問聲',mark:'問號頭（ả）',ex:'mả',mean:'墳墓',how:'起點和玄聲差不多，但降得更快更低，單念時尾巴可小幅回升，類似國語三聲',c:'#1d8a5a',pts:[[0,2.7],[.6,1],[1,1.7]]},
+ {k:'ngã',zh:'跌聲（拐聲）',mark:'～（ã）',ex:'mã',mean:'馬（漢越詞）；代碼',how:'起點略高，中間喉嚨短暫一緊（斷一下），再快速上揚，收尾比銳聲更高；別用力擠喉嚨',c:'#d0730a',pts:[[0,3.2],[.4,3.4]],pts2:[[.55,3.6],[1,5]]},
+ {k:'nặng',zh:'重聲',mark:'字下點（ạ）',ex:'mạ',mean:'秧苗',how:'起點和玄聲差不多，短而快地往下，尾巴用喉嚨俐落收住',c:'#7a4a2a',pts:[[0,2.2],[.42,1]],dot:true}
+];
+const TQ=[['ma','mà','má','mả','mã','mạ'],['ba','bà','bá','bả','bã','bạ'],['la','là','lá','lả','lã','lạ']];
+const ALPHA=[['A a','長「ㄚ」','anh','哥哥'],['Ă ă','短促的「ㄚ」','ăn','吃'],['Â â','短促的「ㄜ」','ấm','溫暖'],['B b','濁音「ㄅ」，聲帶振動','bà','奶奶'],['C c','不送氣「ㄍ」','cá','魚'],['D d','北部像英文 z；南部像 y','da','皮膚'],['Đ đ','濁音「ㄉ」','đi','去'],['E e','嘴巴張大的「ㄝ」','em','弟妹'],['Ê ê','嘴巴較閉的「ㄟ」前半','ếch','青蛙'],['G g','喉嚨摩擦的濁音','gà','雞'],['H h','「ㄏ」','hai','二'],['I i','「一」','ít','少'],['K k','不送氣「ㄍ」','kem','冰淇淋'],['L l','「ㄌ」','lá','葉子'],['M m','「ㄇ」','mẹ','媽媽'],['N n','「ㄋ」','nước','水'],['O o','嘴巴張大的「ㄛ」','ong','蜜蜂'],['Ô ô','圓唇閉口的「喔」','ô','雨傘'],['Ơ ơ','長音「ㄜ」','ơn','恩情'],['P p','「ㄅ」，多用在字尾','pin','電池'],['Q q','與 u 連用 qu＝「ㄍㄨ」','quà','禮物'],['R r','北部念 [z]（同 d、gi）；南部捲舌 r','rau','蔬菜'],['S s','北部不捲舌「ㄙ」（同 x）；南部仔細念時捲舌','sữa','牛奶'],['T t','不送氣「ㄉ」','tôi','我'],['U u','「ㄨ」','uống','喝'],['Ư ư','嘴角拉開、不圓唇的「ㄨ」','ừ','嗯（同意）'],['V v','英文 v（南部常念成 y）','vui','開心'],['X x','「ㄙ」','xe','車'],['Y y','「一」','y tá','護士']];
+const DIG=[['ch','不送氣「ㄐ」','chợ','市場'],['tr','北部同 ch、不捲舌；南部仔細念時捲舌','trà','茶'],['nh','像「ㄋ一」黏在一起（西語 ñ）','nhà','家'],['ng','「ㄥ」放在字首','ngon','好吃'],['ngh','同 ng，用在 i、e、ê 前','nghe','聽'],['ph','英文 f','phở','河粉'],['th','送氣「ㄊ」','thịt','肉'],['kh','喉嚨摩擦的「ㄏ」','khách','客人'],['gi','北部像 z；南部像 y','gì','什麼'],['gh','同 g，用在 i、e、ê 前','ghế','椅子']];
+const FIN=[['-c','các','各（複數）'],['-ch','sách','書'],['-p','đẹp','漂亮'],['-t','tốt','好'],['-m','cơm','飯'],['-n','bạn','你、朋友'],['-ng','không','不'],['-nh','nhanh','快']];
+
+const MODS=[
+{k:'basic',name:'發音基礎',cats:[
+ {k:'greet',n:'入門招呼',items:P(`xin chào|你好
+cảm ơn|謝謝
+xin lỗi|對不起；不好意思
+không có gì|不客氣
+không sao|沒關係
+vâng|是的（北部，禮貌應答）
+dạ|是的（禮貌應答，南部尤其常用）
+có|有；是
+không|不；沒有
+tạm biệt|再見
+hẹn gặp lại|下次見
+ạ|句尾敬語，表示禮貌`)},
+ {k:'tones',n:'聲調字組',items:P(`ma|鬼|平聲
+mà|但是|玄聲
+má|臉頰；（南部）媽媽|銳聲
+mả|墳墓|問聲
+mã|馬（漢越詞）；代碼|跌聲
+mạ|秧苗|重聲
+ba|三；（南部）爸爸|平聲
+bà|奶奶；女士|玄聲
+lá|葉子|銳聲
+lạ|陌生、奇怪|重聲`)}]},
+{k:'daily',name:'日常單詞',cats:[
+ {k:'num',n:'數字',items:P(`không|0
+một|1
+hai|2
+ba|3
+bốn|4
+năm|5|和「年」同一個字
+sáu|6
+bảy|7
+tám|8
+chín|9
+mười|10
+mười một|11
+mười lăm|15|十以上的 5 念 lăm
+hai mươi|20|二十以上的「十」念 mươi（平聲）
+hai mươi mốt|21|二十以上的個位 1 念 mốt
+hai mươi tư|24|二十以上的個位 4 常念 tư
+một trăm|100
+một nghìn|1,000|南部說 một ngàn
+một trăm nghìn|100,000|常見的越盾面額
+một triệu|1,000,000`)},
+ {k:'people',n:'人稱稱謂',items:P(`tôi|我（中性、正式）
+bạn|你；朋友（同輩）
+anh|哥哥；稱呼比自己大的男性
+chị|姊姊；稱呼比自己大的女性
+em|弟妹；稱呼比自己小的人
+ông|爺爺；稱呼年長男性
+bà|奶奶；稱呼年長女性
+chú|叔叔；稱呼父執輩男性
+cô|姑姑；女老師、小姐
+họ|他們
+chúng tôi|我們（不含聽話者）
+chúng ta|咱們（含聽話者）`)},
+ {k:'family',n:'家人',items:P(`gia đình|家庭
+bố|爸爸|南部說 ba
+mẹ|媽媽|南部說 má
+vợ|妻子
+chồng|丈夫
+con|孩子
+anh trai|哥哥
+chị gái|姊姊
+em trai|弟弟
+em gái|妹妹
+ông bà|祖父母
+bạn bè|朋友們`)},
+ {k:'time',n:'時間',items:P(`bây giờ|現在
+hôm nay|今天
+hôm qua|昨天
+ngày mai|明天
+buổi sáng|早上
+buổi trưa|中午
+buổi chiều|下午
+buổi tối|晚上
+giờ|點；小時
+phút|分鐘
+tuần|星期；週
+tháng|月
+năm|年
+mấy giờ rồi?|現在幾點了？`)},
+ {k:'week',n:'星期',items:P(`thứ hai|星期一
+thứ ba|星期二
+thứ tư|星期三
+thứ năm|星期四
+thứ sáu|星期五
+thứ bảy|星期六
+chủ nhật|星期日`)},
+ {k:'verb',n:'常用動詞',items:P(`là|是
+có|有
+ăn|吃
+uống|喝
+đi|去；走
+đến|到；來
+về|回
+làm|做；工作
+học|學習
+nói|說
+hiểu|懂
+biết|知道；會
+muốn|想要
+thích|喜歡
+mua|買
+bán|賣
+ngủ|睡覺
+xem|看
+đọc|讀
+viết|寫
+chờ|等|也說 đợi`)},
+ {k:'adj',n:'形容詞',items:P(`tốt|好
+đẹp|漂亮
+ngon|好吃
+nóng|熱
+lạnh|冷
+to|大|也說 lớn
+nhỏ|小
+nhiều|多
+ít|少
+đắt|貴|南部說 mắc
+rẻ|便宜
+nhanh|快
+chậm|慢
+vui|開心
+mệt|累
+đói|餓
+no|飽
+khát|渴`)},
+ {k:'food',n:'食物飲料',items:P(`cơm|飯
+phở|河粉
+bánh mì|越式法國麵包
+bún|米線（圓米粉）
+nước|水
+cà phê|咖啡
+trà|茶
+sữa|牛奶
+thịt gà|雞肉
+thịt bò|牛肉
+thịt lợn|豬肉|南部說 thịt heo
+cá|魚
+tôm|蝦
+trứng|蛋
+rau|蔬菜
+trái cây|水果|北部常說 hoa quả
+bia|啤酒`)},
+ {k:'color',n:'顏色',items:P(`màu|顏色
+đỏ|紅色
+vàng|黃色
+xanh lá cây|綠色
+xanh dương|藍色|也說 xanh da trời
+trắng|白色
+đen|黑色
+hồng|粉紅色
+tím|紫色
+nâu|棕色
+xám|灰色`)}]},
+{k:'travel',name:'旅遊單詞',cats:[
+ {k:'trans',n:'交通',items:P(`sân bay|機場
+máy bay|飛機
+chuyến bay|班機
+hộ chiếu|護照
+vé|票
+hành lý|行李
+xe buýt|公車
+tàu hỏa|火車
+ga|火車站
+bến xe|客運站
+xe máy|機車
+xe ôm|機車計程車
+taxi|計程車
+đặt xe|叫車；訂車`)},
+ {k:'hotel',n:'住宿',items:P(`khách sạn|飯店
+phòng|房間
+đặt phòng|訂房
+nhận phòng|入住（check-in）
+trả phòng|退房（check-out）
+lễ tân|櫃檯
+chìa khóa|鑰匙
+máy lạnh|冷氣|北部說 điều hòa
+khăn tắm|浴巾
+mật khẩu wifi|Wi-Fi 密碼`)},
+ {k:'place',n:'地點方向',items:P(`ở đâu?|在哪裡？
+bên trái|左邊
+bên phải|右邊
+đi thẳng|直走
+rẽ trái|左轉|南部說 quẹo trái
+rẽ phải|右轉|南部說 quẹo phải
+gần|近
+xa|遠
+chợ|市場
+siêu thị|超市
+ngân hàng|銀行
+nhà vệ sinh|廁所
+bãi biển|海灘
+bảo tàng|博物館
+nhà hàng|餐廳`)},
+ {k:'eat',n:'用餐',items:P(`thực đơn|菜單|也常直接說 menu
+một ly|一杯|北部常說 một cốc
+một tô|一碗（湯麵）|北部說 một bát
+đá|冰塊
+cay|辣
+không cay|不辣
+ngọt|甜
+mặn|鹹
+chua|酸
+nước suối|瓶裝礦泉水|南部用語，北部常說 nước khoáng
+ngon quá!|好好吃！
+tính tiền|結帳`)},
+ {k:'money',n:'購物付款',items:P(`tiền|錢
+bao nhiêu tiền?|多少錢？
+đắt quá!|太貴了！|南部說 mắc quá
+tiền mặt|現金
+thẻ tín dụng|信用卡
+đổi tiền|換錢
+giảm giá|打折
+mặc cả|殺價
+đồng|越南盾（đồng）
+hóa đơn|帳單；發票`)},
+ {k:'sos',n:'緊急狀況',items:P(`cứu tôi với!|救命啊！
+công an|公安（警察）|報案電話 113
+bệnh viện|醫院
+bác sĩ|醫生
+nhà thuốc|藥局
+thuốc|藥
+cấp cứu|急救|救護車電話 115
+tôi bị lạc|我迷路了
+tôi bị mất hộ chiếu|我的護照不見了
+tôi bị đau bụng|我肚子痛`)}]}
+];
+const TALK=[
+ {k:'hi',n:'打招呼',lines:P(`A|Xin chào! Bạn khỏe không?|你好！你好嗎？
+B|Tôi khỏe, cảm ơn. Còn bạn?|我很好，謝謝。你呢？
+A|Tôi cũng khỏe.|我也很好。`)},
+ {k:'me',n:'自我介紹',lines:P(`A|Bạn tên là gì?|你叫什麼名字？
+B|Tôi tên là Lương.|我叫良。
+A|Bạn là người nước nào?|你是哪國人？
+B|Tôi là người Đài Loan.|我是台灣人。
+A|Rất vui được gặp bạn.|很高興認識你。
+B|Tôi cũng vậy.|我也是。`)},
+ {k:'eat',n:'在餐廳點餐',lines:P(`A|Anh muốn ăn gì?|你想吃什麼？（服務生對男客人）
+B|Cho tôi một tô phở bò.|給我一碗牛肉河粉。
+A|Anh uống gì không?|要喝點什麼嗎？
+B|Cho tôi một ly cà phê sữa đá.|給我一杯冰牛奶咖啡。
+B|Không cay nhé.|不要辣喔。
+B|Em ơi, tính tiền!|（叫服務生）麻煩結帳！`)},
+ {k:'shop',n:'購物殺價',lines:P(`A|Cái này bao nhiêu tiền?|這個多少錢？
+B|Một trăm nghìn.|十萬（越盾）。
+A|Đắt quá! Bớt đi được không?|太貴了！可以便宜一點嗎？
+B|Tám mươi nghìn nhé.|算你八萬吧。
+A|Được, tôi lấy cái này.|好，我買這個。`)},
+ {k:'way',n:'問路',lines:P(`A|Xin lỗi, nhà vệ sinh ở đâu?|不好意思，廁所在哪裡？
+B|Đi thẳng, rồi rẽ trái.|直走，然後左轉。
+A|Có xa không?|遠嗎？
+B|Không xa, khoảng năm phút.|不遠，大約五分鐘。`)},
+ {k:'taxi',n:'搭計程車',lines:P(`A|Cho tôi đến khách sạn này.|請載我到這間飯店。
+A|Bao lâu thì đến?|多久會到？
+B|Khoảng hai mươi phút.|大約二十分鐘。
+A|Dừng ở đây nhé.|在這裡停喔。`)},
+ {k:'help',n:'聽不懂的時候',lines:P(`A|Xin lỗi, tôi không hiểu.|不好意思，我聽不懂。
+A|Bạn nói chậm lại được không?|你可以說慢一點嗎？
+A|Bạn nói lại được không?|可以再說一次嗎？
+A|Cái này tiếng Việt gọi là gì?|這個越南語怎麼說？
+A|Tôi nói tiếng Việt một chút.|我會說一點越南語。`)},
+ {k:'bye',n:'道謝與道別',lines:P(`A|Cảm ơn bạn nhiều.|非常謝謝你。
+B|Không có gì.|不客氣。
+A|Tạm biệt, hẹn gặp lại!|再見，下次見！`)}
+];
+// 會話行轉成 {who,vi,zh}
+TALK.forEach(d=>d.lines=d.lines.map(x=>({who:x.vi,vi:x.zh,zh:x.n})));
+
+/* 全部卡片 */
+const CARDS=[];const BYID={};
+MODS.forEach(m=>m.cats.forEach(c=>c.items.forEach(it=>{const id=m.k+':'+it.vi;if(BYID[id])return;const o={id,mod:m.k,cat:c.k,...it};CARDS.push(o);BYID[id]=o})));
+TALK.forEach(d=>d.lines.forEach(l=>{const id='talk:'+l.vi;if(BYID[id])return;const o={id,mod:'talk',cat:d.k,vi:l.vi,zh:l.zh,n:''};CARDS.push(o);BYID[id]=o}));
+const MODNAME={basic:'發音基礎',daily:'日常單詞',talk:'生活會話',travel:'旅遊單詞'};
+
+/* ========== 儲存 ========== */
+const KEY='vnlearn-v1';
+let S={cards:{},pron:{},day:{d:'',nw:0,rv:0},streak:{last:'',n:0},opt:{dir:'vz',perDay:10,mods:['basic','daily','talk','travel'],slow:false}};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S={...S,...o,opt:{...S.opt,...(o.opt||{})}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+function rollDay(){if(S.day.d!==today()){S.day={d:today(),nw:0,rv:0};save()}}
+rollDay();
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ICON={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+
+/* ========== 語音播放 ========== */
+let viVoice=null,tts=null,ttsTried=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
+let dict=null,nativeBlocked=false,listening=false,curRec=null,heard=[],pCard=null;
+const hasSS='speechSynthesis' in window;
+let viVoices=[],MAN=null;
+const VNAME={f:'越南語女聲（固定音檔・最快）',m:'越南語男聲（固定音檔）'};
+fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{MAN=m;pickVoice()}).catch(()=>{pickVoice()});
+const vsel=()=>S.opt.voice||'f';
+const fileVoice=()=>{const v=vsel();return MAN&&MAN[v]?v:(MAN&&MAN.f?'f':null)};
+const fileFor=t=>{const v=fileVoice();return v&&MAN[v][t]?'audio/'+MAN[v][t]:null};
+function pickVoice(){if(hasSS)viVoices=speechSynthesis.getVoices().filter(v=>/^vi/i.test(v.lang));
+ const want=vsel();
+ viVoice=want.startsWith('dev:')?(viVoices.find(v=>'dev:'+v.voiceURI===want)||null):null;
+ if(!viVoice&&!(MAN&&MAN.f)&&want!=='claude')viVoice=viVoices.find(v=>v.localService)||viVoices[0]||null;
+ fillVoiceSel();envNote()}
+if(hasSS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let busyBtn=null;
+function busy(btn,on){if(busyBtn&&busyBtn!==btn)busyBtn.classList.remove('busy');if(btn){btn.classList.toggle('busy',on);busyBtn=on?btn:null}}
+const AUD={};let curAud=null;
+function stopAll(){if(curAud){curAud.pause();curAud.onended=null}if(hasSS&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}
+function playFile(url,slow,btn){return new Promise(res=>{stopAll();const a=AUD[url]||(AUD[url]=new Audio(url));curAud=a;a.currentTime=0;a.playbackRate=slow?.7:1;
+ if('preservesPitch' in a)a.preservesPitch=true;const done=()=>{busy(btn,false);res()};a.onended=done;a.onerror=done;a.play().catch(done)})}
+function speakSS(text,slow,btn){return new Promise(res=>{stopAll();
+ const u=new SpeechSynthesisUtterance(text);if(viVoice){u.voice=viVoice;u.lang=viVoice.lang}else u.lang='vi-VN';u.rate=slow?.6:.9;
+ const done=()=>{busy(btn,false);res()};u.onend=u.onerror=done;speechSynthesis.speak(u);setTimeout(done,9000)})}
+async function say(text,slow,btn){
+ slow=slow??S.opt.slow;busy(btn,true);
+ const useDev=vsel().startsWith('dev:')||vsel()==='claude';
+ const f=!useDev&&fileFor(text);
+ if(f)return playFile(f,slow,btn);
+ if(hasSS&&viVoice)return speakSS(text,slow,btn);
+ if(tts){try{flashMsg('正在產生語音…（Claude 語音需連網，會慢 1–2 秒）');await tts.speak(text,{language:'vi',voice:'buttery',rate:slow?.7:.95});flashMsg('')}catch(e){toast('播放失敗：'+(e&&e.code||'請稍後再試'))}busy(btn,false);return}
+ if(hasSS&&window.claude&&!ttsTried){busy(btn,false);flashMsg('語音還在載入，請一秒後再按一次');setTimeout(()=>flashMsg(''),2000);return}
+ if(hasSS)return speakSS(text,slow,btn);
+ busy(btn,false);toast('這個瀏覽器不支援語音播放，建議用 Chrome 或 Edge。');
+}
+function flashMsg(m){const t=$('toast');t.textContent=m;t.classList.toggle('hidden',!m)}
+function fillVoiceSel(){const el=$('optVoice');if(!el)return;
+ const opts=[];if(MAN)['f','m'].forEach(k=>MAN[k]&&opts.push(`<option value="${k}">${VNAME[k]}</option>`));
+ viVoices.forEach(v=>opts.push(`<option value="dev:${esc(v.voiceURI)}">裝置語音：${esc(v.name)}</option>`));
+ if(tts)opts.push('<option value="claude">Claude 語音（需連網・最慢）</option>');
+ el.innerHTML=opts.length?opts.join(''):'<option value="">沒有找到越南語語音</option>';
+ const cur=vsel();el.value=[...el.options].some(o=>o.value===cur)?cur:(el.options[0]?el.options[0].value:'')}
+function toast(m){const n=$('pState');if($('pron').open){n.textContent=m}else{const e=$('envNote');e.textContent=m}}
+
+/* ========== 語音辨識（發音檢測） ========== */
+function envNote(){
+ const a=(MAN&&MAN.f&&!viVoice)?'語音播放：使用預先錄好的越南語音檔，每次聲音都一樣。':viVoice?'語音播放：使用裝置的越南語語音「'+viVoice.name+'」。':(tts?'語音播放：使用 Claude 語音朗讀越南語。':'語音播放：沒找到越南語語音。Windows 請到「設定 > 時間與語言 > 語音」加裝越南語，或改用 Edge（內建 HoaiMy 自然語音）；iPhone、Android 通常內建。');
+ const b=(SR&&!inFrame)||dict?'發音檢測：可用（第一次會詢問麥克風權限）。':(SR?'發音檢測：會嘗試使用 Chrome/Edge 的越南語辨識；若麥克風被擋，請下載本頁的 HTML 檔用 Chrome 或 Edge 直接開啟。':'發音檢測：此瀏覽器不支援語音辨識，請使用電腦版 Chrome 或 Edge。');
+ $('envNote').textContent=a+' '+b;
+}
+(async()=>{try{if(window.claude&&claude.use){
+ claude.use('tts').then(t=>{ttsTried=true;tts=t;fillVoiceSel();envNote()}).catch(()=>{ttsTried=true});
+ claude.use('dictation').then(d=>{if(!d)return;dict=d;
+  d.onPartial(({text})=>{if(curRec==='dict'){$('pState').textContent='聽到：'+text}});
+  d.onFinal(({text})=>{if(curRec==='dict'){heard.push(text)}});
+  d.onState(({state})=>{if(curRec!=='dict')return;if(state==='listening'){setMic(true)}else if(state==='idle'){setMic(false);curRec=null;grade([heard.join(' ')])}});
+  envNote()}).catch(()=>{});
+}}catch(e){}})();
+
+const TONEMARK={'̀':'huyền','́':'sắc','̉':'hỏi','̃':'ngã','̣':'nặng'};
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/[.,!?;:"“”'()…\-]/g,' ').split(/\s+/).filter(Boolean);
+const toneOf=w=>{for(const ch of w.normalize('NFD'))if(TONEMARK[ch])return TONEMARK[ch];return 'ngang'};
+const noTone=w=>w.normalize('NFD').replace(/[̣̀́̉̃]/g,'').normalize('NFC');
+const TZH={ngang:'平聲',huyền:'玄聲',sắc:'銳聲',hỏi:'問聲',ngã:'跌聲',nặng:'重聲'};
+function compare(target,said){
+ const T=norm(target),H=norm(said);let i=0;const out=[];let pts=0;
+ // 簡單對齊：依序在聽到的音節中往後找
+ T.forEach(t=>{let res={t,cls:'bad',said:''};
+  for(let j=i;j<Math.min(H.length,i+3);j++){
+   if(H[j]===t){res={t,cls:'ok',said:H[j]};i=j+1;break}
+   if(noTone(H[j])===noTone(t)){res={t,cls:'tone',said:H[j]};i=j+1;break}
+  }
+  pts+=res.cls==='ok'?1:res.cls==='tone'?.5:0;out.push(res)});
+ return {score:Math.round(pts/T.length*100),out};
+}
+function grade(alts){
+ alts=alts.filter(a=>a&&a.trim());
+ if(!alts.length){$('pState').textContent='沒有聽到聲音，請靠近麥克風再試一次。';return}
+ let best=null,bs='';alts.forEach(a=>{const r=compare(pCard.vi,a);if(!best||r.score>best.score){best=r;bs=a}});
+ const fb=best.out.map(o=>o.cls==='tone'?`「${o.t}」你念成了${TZH[toneOf(o.said)]}（${o.said}），正確是${TZH[toneOf(o.t)]}`:o.cls==='bad'?`「${o.t}」沒有被聽出來`:'').filter(Boolean);
+ const msg=best.score>=90?'很棒！越南人一定聽得懂。':best.score>=60?'接近了，注意橘色和紅色的音節。':'再聽一次示範，放慢速度跟讀。';
+ const col=best.score>=90?'var(--ok)':best.score>=60?'var(--warn)':'var(--red)';
+ $('pResult').innerHTML=`<div class="row" style="gap:16px;align-items:flex-end"><div class="score" style="color:${col}">${best.score}</div><div style="font-weight:600">${msg}</div></div>
+ <div style="margin:8px 0">${best.out.map(o=>`<span class="syl ${o.cls}">${esc(o.t)}</span>`).join('')}</div>
+ <div class="small">辨識結果：<span class="vi">${esc(bs)}</span></div>${fb.length?'<ul class="small" style="margin:6px 0;padding-left:1.2em">'+fb.map(f=>'<li class="vi">'+esc(f)+'</li>').join('')+'</ul>':''}`;
+ $('pState').textContent='';
+ const prev=S.pron[pCard.id]||0;if(best.score>prev){S.pron[pCard.id]=best.score;save();refreshPills()}
+}
+function setMic(on){listening=on;const b=$('pMic');b.classList.toggle('rec',on);b.textContent=on?'說完了，按我停止':'按我開始說';if(on)$('pState').textContent='請說：'+pCard.vi}
+function startNative(){
+ const r=new SR();r.lang='vi-VN';r.maxAlternatives=5;r.interimResults=true;r.continuous=false;
+ let finals=[];curRec=r;
+ $('pState').textContent='正在開啟麥克風…';$('pMic').classList.add('rec');
+ r.onstart=()=>setMic(true);
+ r.onresult=e=>{const res=e.results[e.results.length-1];if(res.isFinal){finals=[...res].map(a=>a.transcript)}else $('pState').textContent='聽到：'+res[0].transcript};
+ r.onerror=e=>{setMic(false);curRec=null;
+  if(e.error==='not-allowed'||e.error==='service-not-allowed'){nativeBlocked=true;$('pState').textContent=dict?'麥克風被網頁框架擋住了，請再按一次「開始說」改用 Claude 聽寫。':'麥克風權限被擋住。請允許麥克風，或下載本頁 HTML 用 Chrome/Edge 直接開啟。'}
+  else if(e.error==='no-speech'){$('pState').textContent='沒有聽到聲音，請再試一次。'}
+  else if(e.error==='language-not-supported'){$('pState').textContent='此瀏覽器的辨識不支援越南語，請改用 Chrome 或 Edge。'}
+  else $('pState').textContent='辨識發生錯誤：'+e.error};
+ r.onend=()=>{if(curRec!==r)return;setMic(false);curRec=null;grade(finals)};
+ try{r.start()}catch(e){$('pState').textContent='無法啟動辨識：'+e.message}
+}
+function micClick(){
+ if(listening){if(curRec==='dict'){dict.stop().catch(()=>{})}else if(curRec){curRec.stop()}return}
+ $('pResult').innerHTML='';heard=[];
+ stopAll();
+ const useNative=SR&&!nativeBlocked&&(!inFrame||!dict);
+ if(useNative){startNative();return}
+ if(dict){curRec='dict';$('pState').textContent='正在開啟麥克風…';setMic(true);dict.start().catch(e=>{curRec=null;setMic(false);$('pState').textContent=e&&e.code==='not_granted'?'你拒絕了麥克風權限，發音檢測暫時無法使用。':'無法啟動聽寫，請再按一次。'});return}
+ $('pState').textContent='這裡無法使用語音辨識。請用電腦版 Chrome 或 Edge，並下載本頁 HTML 直接開啟。';
+}
+function openPron(id){pCard=BYID[id]||{id,vi:id.split(':').slice(1).join(':'),zh:''};$('pTarget').textContent=pCard.vi;$('pZh').textContent=pCard.zh;$('pResult').innerHTML='';$('pState').textContent=S.pron[pCard.id]?'最佳成績：'+S.pron[pCard.id]+' 分':'';try{$('pron').showModal()}catch(e){$('pron').setAttribute('open','')}
+ myCont=null;$('recPlay').disabled=true;$('recScore').textContent='';$('recBtn').textContent='錄音比對';recMsg('先聽示範，再按「錄音比對」跟著說，兩條音高曲線越像，聲調就越接近。');requestAnimationFrame(()=>loadModel())}
+$('pPlay').onclick=e=>say(pCard.vi,false,e.currentTarget);$('pSlow').onclick=e=>say(pCard.vi,true,e.currentTarget);$('pMic').onclick=micClick;
+$('pClose').onclick=()=>{if(listening)micClick();if(mediaRec&&mediaRec.state==='recording')mediaRec.stop();$('pron').close()};
+
+
+/* ========== 錄音比對（音高曲線） ========== */
+let mediaRec=null,recUrl=null,recTimer=0,actx=null,myCont=null,modCont=null;const MODC={};
+const recMsg=m=>{$('recMsg').textContent=m};
+const AC=()=>actx||(actx=new (window.AudioContext||window.webkitAudioContext)());
+function decode(buf){const c=AC();return new Promise((res,rej)=>{const p=c.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)})}
+function contour(ab){
+ const ch=ab.getChannelData(0),ds=Math.max(1,Math.round(ab.sampleRate/11025)),sr=ab.sampleRate/ds,n=Math.floor(ch.length/ds);
+ const x=new Float32Array(n);for(let i=0;i<n;i++){let v=0;for(let k=0;k<ds;k++)v+=ch[i*ds+k];x[i]=v/ds}
+ const W=Math.round(sr*.035),hop=Math.round(sr*.01),minL=Math.floor(sr/420),maxL=Math.ceil(sr/65);
+ const fr=[];let mx=0;
+ for(let st=0;st+W+maxL<n;st+=hop){let e=0;for(let i=0;i<W;i++)e+=x[st+i]*x[st+i];const r=Math.sqrt(e/W);fr.push({st,r});if(r>mx)mx=r}
+ const out=fr.map(({st,r})=>{if(r<mx*.12)return null;let best=0,bl=0;const e0=r*r*W;
+  for(let L=minL;L<=maxL;L++){let c=0,e1=0;for(let i=0;i<W;i++){const b=x[st+i+L];c+=x[st+i]*b;e1+=b*b}const v=c/Math.sqrt(e0*e1+1e-12);if(v>best){best=v;bl=L}}
+  return best>.6?sr/bl:null});
+ // 中位數平滑、去除八度跳動
+ const f=out.map((v,i)=>{if(v==null)return null;const w=out.slice(Math.max(0,i-2),i+3).filter(z=>z!=null).sort((a,b)=>a-b);const m=w[w.length>>1];return v/m>1.7||v/m<.6?m:v});
+ let a=f.findIndex(v=>v!=null),b=f.length-1-[...f].reverse().findIndex(v=>v!=null);if(a<0)return null;
+ const seg=f.slice(a,b+1),vs=seg.filter(v=>v!=null).sort((p,q)=>p-q);if(vs.length<5)return null;const med=vs[vs.length>>1];
+ return seg.map((v,i)=>({t:seg.length>1?i/(seg.length-1):0,st:v==null?null:12*Math.log2(v/med)}));
+}
+function drawPitch(){const s=$('pitchSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=8,R=W-8,T=10,B=H-10;
+ const y=v=>{v=Math.max(-9,Math.min(9,v));return T+(9-v)/18*(B-T)},x=t=>L+t*(R-L);
+ const path=c=>{let d='',pen=false;c.forEach(p=>{if(p.st==null){pen=false;return}d+=(pen?'L':'M')+x(p.t).toFixed(1)+' '+y(p.st).toFixed(1);pen=true});return d};
+ let g=`<line x1="${L}" x2="${R}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".15" stroke-dasharray="4 4"/><text x="${L+2}" y="${T+12}" font-size="12" fill="currentColor" opacity=".5">高</text><text x="${L+2}" y="${B-2}" font-size="12" fill="currentColor" opacity=".5">低</text>`;
+ if(modCont)g+=`<path d="${path(modCont)}" fill="none" stroke="var(--ink2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(myCont)g+=`<path d="${path(myCont)}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ s.innerHTML=g}
+const pitchRO=new ResizeObserver(drawPitch);pitchRO.observe($('pitchSvg'));
+function resample(c,n){const v=c.filter(p=>p.st!=null);if(v.length<2)return null;const o=[];for(let i=0;i<n;i++){const t=i/(n-1);let k=v.findIndex(p=>p.t>=t);if(k<=0){o.push(v[Math.max(0,k)].st);continue}const p=v[k-1],q=v[k];o.push(p.st+(q.st-p.st)*((t-p.t)/((q.t-p.t)||1)))}return o}
+async function loadModel(){modCont=null;drawPitch();const url=fileFor(pCard.vi);if(!url)return;
+ if(MODC[url]===undefined){try{MODC[url]=contour(await decode(await (await fetch(url)).arrayBuffer()))}catch(e){MODC[url]=null}}
+ modCont=MODC[url];drawPitch()}
+async function analyzeRec(blob){try{myCont=contour(await decode(await blob.arrayBuffer()))}catch(e){myCont=null}
+ drawPitch();if(!myCont){recMsg('沒有抓到清楚的聲音，請靠近麥克風、大聲一點再試一次。');$('recScore').textContent='';return}
+ if(!modCont){recMsg('已畫出你的音高曲線（這個字沒有示範音檔可比對）。');return}
+ const a=resample(modCont,40),b=resample(myCont,40);if(!a||!b)return;
+ const d=a.reduce((z,v,i)=>z+Math.abs(v-b[i]),0)/a.length;const sc=Math.max(0,Math.round(100-d*11));
+ $('recScore').textContent='曲線相似度 '+sc;
+ recMsg(sc>=80?'很接近示範的聲調走向！':sc>=55?'大致方向對了，對照紫線看看哪一段太高或太低。':'走向差比較多，先慢速聽示範，注意音高是上揚、下降還是先降再升。')}
+async function recToggle(){
+ if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){recMsg('這裡不能錄音（Claude App 內會擋住麥克風）。請用手機或電腦的瀏覽器打開網站版。');return}
+ stopAll();let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}})}catch(e){recMsg(inFrame?'麥克風被擋住了。請改用網站版（用瀏覽器開啟）。':'沒有取得麥克風權限，請在瀏覽器網址列旁允許麥克風。');return}
+ const chunks=[];mediaRec=new MediaRecorder(stream);
+ mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ mediaRec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(recTimer);const b=$('recBtn');b.classList.remove('rec');b.textContent='重新錄音';
+  const blob=new Blob(chunks,{type:mediaRec.mimeType||'audio/webm'});if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);$('recPlay').disabled=false;recMsg('分析中…');analyzeRec(blob)};
+ mediaRec.start();const b=$('recBtn');b.classList.add('rec');b.textContent='說完按這裡停止';recMsg('請說：'+pCard.vi+'（最長 4 秒）');
+ recTimer=setTimeout(()=>{if(mediaRec&&mediaRec.state==='recording')mediaRec.stop()},4000)}
+$('recBtn').onclick=recToggle;
+$('recPlay').onclick=e=>{if(recUrl)playFile(recUrl,false,e.currentTarget)};
+
+/* ========== 共用：單字列 ========== */
+function status(id){const c=S.cards[id];if(!c)return '<span class="pill">新</span>';return c.iv>=21?'<span class="pill good">已熟</span>':'<span class="pill mid">學習中</span>'}
+const pronPill=id=>S.pron[id]!=null?` <span class="pill ${S.pron[id]>=90?'good':S.pron[id]>=60?'mid':''}">發音 ${S.pron[id]}</span>`:'';
+const acts=id=>`<div class="acts"><button class="ic" data-say="${esc(id)}" aria-label="播放">${ICON.spk}</button><button class="ic" data-pron="${esc(id)}" aria-label="發音檢測">${ICON.mic}</button></div>`;
+const itemHTML=c=>`<div class="item"><div class="w vi">${esc(c.vi)}</div>${acts(c.id)}<div class="z">${esc(c.zh)} <span data-st="${esc(c.id)}">${status(c.id)}${pronPill(c.id)}</span></div>${c.n?`<div class="n">${esc(c.n)}</div>`:''}</div>`;
+function refreshPills(){document.querySelectorAll('[data-st]').forEach(e=>{const id=e.dataset.st;e.innerHTML=status(id)+pronPill(id)})}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){const id=s.dataset.say;say(BYID[id]?BYID[id].vi:id.replace(/^[a-z]+:/,''),undefined,s);return}
+ const p=e.target.closest('[data-pron]');if(p){openPron(p.dataset.pron);return}
+ const w=e.target.closest('[data-word]');if(w){say(w.dataset.word,undefined,w.tagName==='BUTTON'?w:null)}});
+
+function vocabBox(mk,box){
+ const m=MODS.find(x=>x.k===mk);let cat='all',q='';
+ box.innerHTML=`<div class="row" style="margin-bottom:10px"><input type="search" placeholder="搜尋越文或中文（可不打聲調）" aria-label="搜尋" style="flex:1;min-width:200px"><button class="pri" data-drill>用這一類練記憶卡</button></div><div class="chips"></div><div class="list"></div>`;
+ const chips=box.querySelector('.chips'),list=box.querySelector('.list');
+ const drawChips=()=>chips.innerHTML=[['all','全部']].concat(m.cats.map(c=>[c.k,c.n+' '+c.items.length])).map(([k,n])=>`<button data-c="${k}" class="${k===cat?'on':''}">${esc(n)}</button>`).join('');
+ const plain=s=>noTone(s.toLowerCase()).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+ const draw=()=>{const qq=plain(q);const cs=CARDS.filter(c=>c.mod===mk&&(cat==='all'||c.cat===cat)&&(!qq||plain(c.vi).includes(qq)||c.zh.includes(q)));
+  list.innerHTML=cs.length?cs.map(itemHTML).join(''):'<p class="muted">找不到符合的單字。</p>'};
+ chips.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawChips();draw()};
+ box.querySelector('input').oninput=e=>{q=e.target.value.trim();draw()};
+ box.querySelector('[data-drill]').onclick=()=>{startDrill(c=>c.mod===mk&&(cat==='all'||c.cat===cat),(cat==='all'?m.name:m.cats.find(c=>c.k===cat).n))};
+ drawChips();draw();
+}
+
+/* ========== 發音頁 ========== */
+function drawTones(){
+ const s=$('toneSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=46,R=W-(W<420?70:96),T=16,B=H-30;
+ const x=t=>L+t*(R-L),y=v=>B-(v-1)/4*(B-T);
+ let g='';for(let v=1;v<=5;v++)g+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".18"/><text x="${L-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">${v}</text>`;
+ g+=`<text x="${L}" y="${H-8}" font-size="13" fill="currentColor" opacity=".6">音高 1 低 → 5 高，橫軸為時間</text>`;
+ const ends=[];
+ TONES.forEach((t,i)=>{const path=p=>'M'+p.map(([a,b])=>x(a).toFixed(1)+' '+y(b).toFixed(1)).join(' L');
+  let d=`<path d="${path(t.pts)}" stroke="${t.c}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let last=t.pts[t.pts.length-1];
+  if(t.pts2){d+=`<path d="${path(t.pts2)}" stroke="${t.c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;last=t.pts2[t.pts2.length-1]}
+  if(t.dot)d+=`<circle cx="${x(last[0])}" cy="${y(last[1])}" r="7" fill="${t.c}"/>`;
+  ends.push({i,x:x(last[0]),y:y(last[1]),c:t.c});
+  g+=`<g data-word="${t.ex}" style="cursor:pointer"><path d="${path(t.pts2?t.pts.concat(t.pts2):t.pts)}" stroke="transparent" stroke-width="22" fill="none"/>${d}</g>`});
+ // 標籤放在右側，避免重疊
+ const lab=ends.map(e=>({...e,ly:e.y})).sort((a,b)=>a.ly-b.ly);
+ for(let k=1;k<lab.length;k++)if(lab[k].ly-lab[k-1].ly<20)lab[k].ly=lab[k-1].ly+20;
+ lab.forEach(e=>{const t=TONES[e.i];const lx=(t.pts2||t.dot)?Math.max(e.x,R)+12:R+12;
+  g+=`<line x1="${e.x+6}" y1="${e.y}" x2="${lx-4}" y2="${e.ly}" stroke="${e.c}" opacity=".5"/><text data-word="${t.ex}" x="${lx}" y="${e.ly+5}" font-size="${W<420?15:17}" font-weight="700" fill="${e.c}" font-family="Be Vietnam Pro" style="cursor:pointer">${t.ex}</text>`});
+ s.innerHTML=g;
+}
+const toneRO=new ResizeObserver(drawTones);toneRO.observe($('toneSvg'));
+$('toneKeys').innerHTML=TONES.map(t=>`<button data-word="${t.ex}" style="border-left:5px solid ${t.c}"><b>${t.ex}</b><span class="small">${t.k}・${t.zh}・${esc(t.mean)}</span></button>`).join('');
+$('toneTable').innerHTML=TONES.map(t=>`<tr><td><b class="vi" style="color:${t.c}">${t.k}</b><br><span class="small">${t.zh}・${esc(t.mark)}</span></td><td><button class="ic" data-word="${t.ex}" style="font-family:'Be Vietnam Pro';font-size:20px">${t.ex}</button><div class="small">${esc(t.mean)}</div></td><td class="small">${esc(t.how)}</td></tr>`).join('');
+const alphaBtn=([l,h,ex,zh])=>`<button data-word="${esc(ex)}"><b>${esc(l)}</b><span class="small">${esc(h)}</span><small class="vi">例：${esc(ex)}　${esc(zh)}</small></button>`;
+$('alpha').innerHTML=ALPHA.map(alphaBtn).join('');
+$('digraph').innerHTML=DIG.map(alphaBtn).join('');
+$('finals').innerHTML=FIN.map(([f,ex,zh])=>`<button data-word="${esc(ex)}"><b>${esc(f)}</b><small class="vi">${esc(ex)}　${esc(zh)}</small></button>`).join('');
+// 聲調測驗
+let tq=null,tqOK=0,tqN=0;
+$('tqKeys').innerHTML=TONES.map((t,i)=>`<button data-tq="${i}" style="border-left:5px solid ${t.c}"><b>${t.k}</b><span class="small">${t.zh}</span></button>`).join('');
+$('tqGo').onclick=()=>{const set=TQ[Math.floor(Math.random()*TQ.length)];const i=Math.floor(Math.random()*6);tq={i,w:set[i]};$('tqAgain').disabled=false;$('tqMsg').textContent='仔細聽，選出聲調…';say(tq.w,false)};
+$('tqAgain').onclick=()=>tq&&say(tq.w,false);
+$('tqKeys').onclick=e=>{const b=e.target.closest('[data-tq]');if(!b||!tq)return;const i=+b.dataset.tq;tqN++;
+ if(i===tq.i){tqOK++;$('tqMsg').innerHTML=`<span style="color:var(--ok)">答對了！</span> <span class="vi">${tq.w}</span> 是 ${TONES[i].k}（${TONES[i].zh}）`}
+ else $('tqMsg').innerHTML=`<span style="color:var(--red)">不對喔。</span> <span class="vi">${tq.w}</span> 是 ${TONES[tq.i].k}（${TONES[tq.i].zh}），你選了 ${TONES[i].zh}`;
+ $('tqScore').textContent=tqOK+' / '+tqN;tq=null};
+$('basicWords').innerHTML=MODS[0].cats.map(c=>`<h3 style="margin-top:14px">${c.n}</h3><div class="list">${CARDS.filter(x=>x.mod==='basic'&&x.cat===c.k).map(itemHTML).join('')}</div>`).join('');
+
+/* ========== 會話頁 ========== */
+$('talkBox').innerHTML=TALK.map((d,di)=>`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${d.n}</h3><button data-dlg="${di}">${ICON.spk.replace('<svg','<svg width="18" height="18"')} 播放整段</button></div>
+${d.lines.map(l=>{const id='talk:'+l.vi;return `<div class="bubble ${l.who}"><div class="who">${l.who}</div><div><div class="w vi">${esc(l.vi)}</div><div class="z small">${esc(l.zh)}</div><span data-st="${esc(id)}">${pronPill(id)}</span></div>${acts(id)}</div>`}).join('')}</div>`).join('');
+let dlgToken=0;
+$('talkBox').addEventListener('click',async e=>{const b=e.target.closest('[data-dlg]');if(!b)return;const tok=++dlgToken;const d=TALK[+b.dataset.dlg];
+ for(const l of d.lines){if(tok!==dlgToken)return;await sayWait(l.vi);await new Promise(r=>setTimeout(r,450))}});
+function sayWait(text){return say(text,undefined,null)}
+$('zhToggle').onclick=e=>{const on=$('talkBox').classList.toggle('hidezh');e.currentTarget.classList.toggle('on',on);e.currentTarget.textContent=on?'顯示中文':'隱藏中文（自我測驗）'};
+$('talkPractice').onclick=()=>startDrill(c=>c.mod==='talk','生活會話');
+
+/* ========== 間隔重複 ========== */
+const DAY=864e5;
+function sched(id,g){const c={...(S.cards[id]||{iv:0,ef:2.5,r:0,due:0})};const n=Date.now();
+ if(g===0){c.r=0;c.iv=0;c.ef=Math.max(1.3,c.ef-.2);c.due=n+60e3}
+ else{if(c.r===0)c.iv=g===3?4:1;else if(c.r===1)c.iv=g===1?2:g===2?3:6;else c.iv=Math.max(c.iv+1,Math.round(c.iv*(g===1?1.2:g===2?c.ef:c.ef*1.3)));
+  c.ef=Math.max(1.3,c.ef+(g===1?-.15:g===3?.15:0));c.r++;c.due=sod()+c.iv*DAY+4*3600e3}
+ return c}
+function preview(id,g){const c=sched(id,g);return g===0?'1 分鐘':c.iv+' 天'}
+let Q=[],cur=null,flipped=false,drill=null;
+function buildQueue(){const n=Date.now();rollDay();
+ const f=drill?drill.f:(c=>S.opt.mods.includes(c.mod));
+ const due=CARDS.filter(c=>f(c)&&S.cards[c.id]&&S.cards[c.id].due<=n).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due);
+ const lim=drill?999:Math.max(0,S.opt.perDay-S.day.nw);
+ const nw=CARDS.filter(c=>f(c)&&!S.cards[c.id]).slice(0,lim);
+ return due.concat(nw)}
+function startDrill(f,name){drill={f,name};location.hash='review';Q=buildQueue();next()}
+function counts(){const n=Date.now();const f=c=>S.opt.mods.includes(c.mod);
+ return {due:CARDS.filter(c=>f(c)&&S.cards[c.id]&&S.cards[c.id].due<=n).length,nw:Math.min(Math.max(0,S.opt.perDay-S.day.nw),CARDS.filter(c=>f(c)&&!S.cards[c.id]).length)}}
+function next(){flipped=false;cur=Q.shift()||null;$('rvTitle').textContent=drill?'練習：'+drill.name:'記憶卡複習';renderFlash()}
+function renderFlash(){const F=$('flash'),G=$('grades');
+ if(!cur){F.innerHTML=`<div class="big">今天完成了！</div><p class="muted">已複習 ${S.day.rv} 張、新學 ${S.day.nw} 張。${drill?'':'想多學可以到各單元按「用這一類練記憶卡」。'}</p>`;G.classList.add('hidden');$('flipBtn').classList.add('hidden');drill=null;updHome();return}
+ $('flipBtn').classList.remove('hidden');
+ const isNew=!S.cards[cur.id];const dir=S.opt.dir;
+ const viH=`<div class="big vi">${esc(cur.vi)}</div>`,zhH=`<div class="big" style="font-size:clamp(24px,4.5vw,38px)">${esc(cur.zh)}</div>`;
+ const tag=`<span class="pill">${MODNAME[cur.mod]}${isNew?'・新卡':''}</span>`;
+ const tools=`<div class="row" style="justify-content:center;margin-top:8px"><button class="ic" data-say="${esc(cur.id)}" aria-label="播放">${ICON.spk}</button><button class="ic" id="slowBtn" aria-label="慢速播放">慢</button><button class="ic" data-pron="${esc(cur.id)}" aria-label="發音檢測">${ICON.mic}</button></div>`;
+ let front=dir==='vz'?viH:dir==='zv'?zhH+'<p class="muted">用越南語怎麼說？試著說出來，再按麥克風檢測</p>':'<div class="big">聽聽看</div><p class="muted">這是什麼意思？</p>';
+ if(!flipped){F.innerHTML=tag+front+(dir==='zv'?`<div class="row" style="justify-content:center"><button class="ic" data-pron="${esc(cur.id)}" aria-label="發音檢測">${ICON.mic}</button></div>`:tools);G.classList.add('hidden');$('flipBtn').disabled=false;
+  if(dir!=='zv')say(cur.vi)}
+ else{F.innerHTML=tag+viH+zhH+(cur.n?`<p class="small muted">${esc(cur.n)}</p>`:'')+tools;$('flipBtn').disabled=true;
+  G.innerHTML=['忘記','困難','記得','簡單'].map((l,g)=>`<button data-g="${g}" class="${g===2?'pri':''}">${l}<small>${preview(cur.id,g)}</small></button>`).join('');G.classList.remove('hidden');
+  if(dir==='zv')say(cur.vi)}
+ const sb=$('slowBtn');if(sb)sb.onclick=()=>say(cur.vi,true);
+}
+function flip(){if(!cur||flipped)return;flipped=true;renderFlash()}
+function rate(g){if(!cur||!flipped)return;const wasNew=!S.cards[cur.id];S.cards[cur.id]=sched(cur.id,g);
+ if(wasNew)S.day.nw++;S.day.rv++;
+ const t=today();if(S.streak.last!==t){const y=new Date(Date.now()-DAY);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak.n=S.streak.last===ys?S.streak.n+1:1;S.streak.last=t}
+ if(g===0)Q.splice(Math.min(Q.length,3),0,cur);
+ save();next()}
+$('flipBtn').onclick=flip;
+$('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b)rate(+b.dataset.g)};
+document.addEventListener('keydown',e=>{if(location.hash!=='#review'||$('pron').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();flip()}else if(/^[1-4]$/.test(e.key))rate(+e.key-1)});
+// 設定
+$('optDir').value=S.opt.dir;$('optNew').value=String(S.opt.perDay);$('optSlow').checked=S.opt.slow;
+$('optMods').innerHTML=Object.entries(MODNAME).map(([k,n])=>`<label class="row small" style="gap:4px"><input type="checkbox" value="${k}" ${S.opt.mods.includes(k)?'checked':''}>${n}</label>`).join('');
+$('optDir').onchange=e=>{S.opt.dir=e.target.value;save();flipped=false;renderFlash()};
+$('optNew').onchange=e=>{S.opt.perDay=+e.target.value;save();if(!drill){Q=buildQueue();next()}};
+$('optSlow').onchange=e=>{S.opt.slow=e.target.checked;save()};
+$('optVoice').onchange=e=>{S.opt.voice=e.target.value;save();pickVoice();say('xin chào',false)};
+fillVoiceSel();
+$('optMods').onchange=()=>{S.opt.mods=[...$('optMods').querySelectorAll('input:checked')].map(i=>i.value);save();if(!drill){Q=buildQueue();next()}};
+let resetArm=false;
+$('resetBtn').onclick=()=>{if(!resetArm){resetArm=true;$('resetMsg').textContent='再按一次確認清除（無法復原）。';setTimeout(()=>{resetArm=false;$('resetMsg').textContent=''},5000);return}
+ S.cards={};S.pron={};S.day={d:today(),nw:0,rv:0};S.streak={last:'',n:0};save();resetArm=false;$('resetMsg').textContent='已清除。';Q=buildQueue();next();refreshPills()};
+
+/* ========== 首頁 ========== */
+function updHome(){const c=counts();$('hDue').textContent=c.due;$('hNew').textContent=c.nw;$('hStreak').textContent=S.streak.n;
+ $('hBars').innerHTML=Object.entries(MODNAME).map(([k,n])=>{const all=CARDS.filter(x=>x.mod===k);const seen=all.filter(x=>S.cards[x.id]).length;const pct=Math.round(seen/all.length*100);
+  return `<div><div class="row small" style="justify-content:space-between"><span>${n}</span><span class="muted">${seen} / ${all.length}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('')}
+
+/* ========== 路由 ========== */
+const VIEWS=['home','sounds','daily','talk','travel','review'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';
+ VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
+ document.querySelectorAll('#nav a').forEach(x=>{if(x.getAttribute('href')==='#'+h)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ if(h==='home')updHome();if(h==='review'&&!drill&&!cur){Q=buildQueue();next()}
+ if(h==='home'||h==='sounds')requestAnimationFrame(drawTones);refreshPills();window.scrollTo(0,0)}
+vocabBox('daily',$('dailyBox'));vocabBox('travel',$('travelBox'));
+window.addEventListener('hashchange',route);route();envNote();
+if(location.search.includes('dumptexts')){const T=new Set(['xin chào']);CARDS.forEach(c=>T.add(c.vi));ALPHA.forEach(a=>T.add(a[2]));DIG.forEach(a=>T.add(a[2]));FIN.forEach(a=>T.add(a[1]));TQ.flat().forEach(w=>T.add(w));TONES.forEach(t=>T.add(t.ex));const pre=document.createElement('pre');pre.id='dumpTexts';pre.textContent=JSON.stringify([...T]);document.body.appendChild(pre)}
+}
+</script>
+</body>
+</html>
