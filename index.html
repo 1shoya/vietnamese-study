@@ -695,7 +695,8 @@ function contour(ab){
  const f=out.map((v,i)=>{if(v==null)return null;const w=out.slice(Math.max(0,i-2),i+3).filter(z=>z!=null).sort((a,b)=>a-b);const m=w[w.length>>1];return v/m>1.7||v/m<.6?m:v});
  let a=f.findIndex(v=>v!=null),b=f.length-1-[...f].reverse().findIndex(v=>v!=null);if(a<0)return null;
  const seg=f.slice(a,b+1),vs=seg.filter(v=>v!=null).sort((p,q)=>p-q);if(vs.length<5)return null;const med=vs[vs.length>>1];
- return seg.map((v,i)=>({t:seg.length>1?i/(seg.length-1):0,st:v==null?null:12*Math.log2(v/med)}));
+ const fix=v=>{if(v==null)return null;let x=12*Math.log2(v/med);if(x<-8)x+=12;else if(x>10)x-=12;return Math.abs(x)>10?null:x};
+ return seg.map((v,i)=>({t:seg.length>1?i/(seg.length-1):0,st:fix(v)}));
 }
 function drawPitch(){const s=$('pitchSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=8,R=W-8,T=10,B=H-10;
  const y=v=>{v=Math.max(-9,Math.min(9,v));return T+(9-v)/18*(B-T)},x=t=>L+t*(R-L);
