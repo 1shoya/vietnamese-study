@@ -136,6 +136,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px}
  <a href="#talk"><div class="card"><h3>3. 生活會話</h3><p class="small muted">打招呼、自我介紹、點餐、購物殺價、問路、叫車等情境對話。</p></div></a>
  <a href="#travel"><div class="card"><h3>4. 旅遊單詞</h3><p class="small muted">交通、住宿、方向、用餐、購物付款與緊急狀況。</p></div></a>
 </div>
+<div class="note hidden" style="margin-top:20px;background:var(--ink2);color:var(--paper)" id="siteNote">建議改用網站版：<a style="color:inherit;font-weight:700" href="https://1shoya.github.io/vietnamese-study/">1shoya.github.io/vietnamese-study</a>。網站版有固定的越南語音檔，手機瀏覽器也能錄音檢測發音。</div>
 <div class="note" style="margin-top:20px" id="envNote"></div>
 </div></section>
 
@@ -564,7 +565,7 @@ let dict=null,nativeBlocked=false,listening=false,curRec=null,heard=[],pCard=nul
 const hasSS='speechSynthesis' in window;
 let viVoices=[],MAN=null;
 const VNAME={f:'越南語女聲（固定音檔・最快）',m:'越南語男聲（固定音檔）'};
-fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{MAN=m;pickVoice()}).catch(()=>{pickVoice()});
+fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{MAN=m;if(!m)$('siteNote').classList.remove('hidden');pickVoice()}).catch(()=>{$('siteNote').classList.remove('hidden');pickVoice()});
 const vsel=()=>S.opt.voice||'f';
 const fileVoice=()=>{const v=vsel();return MAN&&MAN[v]?v:(MAN&&MAN.f?'f':null)};
 const fileFor=t=>{const v=fileVoice();return v&&MAN[v][t]?'audio/'+MAN[v][t]:null};
