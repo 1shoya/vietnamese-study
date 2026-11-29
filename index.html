@@ -49,7 +49,7 @@ button,.btn,[data-word]{touch-action:manipulation;-webkit-tap-highlight-color:tr
 button:active{transform:scale(.96)}
 button.busy{background:var(--ink2)!important;color:var(--paper)!important;border-color:var(--ink2)!important}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px}
 .chips button{flex:none;border-color:var(--line);color:var(--ink)}
 .chips button.on{background:var(--ink2);color:var(--paper);border-color:var(--ink2)}
 input[type=search],select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
@@ -105,7 +105,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px}
 <body>
 <header><div class="wrap"><div class="brand">越南語練習本<span class="vi">Vở tiếng Việt</span></div>
 <nav id="nav">
-<a href="#home">首頁</a><a href="#sounds">發音基礎</a><a href="#daily">日常單詞</a><a href="#talk">生活會話</a><a href="#travel">旅遊單詞</a><a href="#review">記憶卡複習</a>
+<a href="#home">首頁</a><a href="#sounds">發音基礎</a><a href="#starter">入門字詞</a><a href="#daily">日常單詞</a><a href="#talk">生活會話</a><a href="#travel">旅遊單詞</a><a href="#review">記憶卡複習</a>
 </nav></div></header>
 
 <main>
@@ -132,9 +132,10 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px}
 <h2 style="margin-top:32px">建議學習順序</h2>
 <div class="mods">
  <a href="#sounds"><div class="card"><h3>1. 發音基礎</h3><p class="small muted">字母、母音、子音、六聲調與入門招呼語。先把聲調耳朵練起來。</p></div></a>
- <a href="#daily"><div class="card"><h3>2. 日常單詞</h3><p class="small muted">數字、稱謂、家人、時間、動詞、形容詞、食物、顏色。</p></div></a>
- <a href="#talk"><div class="card"><h3>3. 生活會話</h3><p class="small muted">打招呼、自我介紹、點餐、購物殺價、問路、叫車等情境對話。</p></div></a>
- <a href="#travel"><div class="card"><h3>4. 旅遊單詞</h3><p class="small muted">交通、住宿、方向、用餐、購物付款與緊急狀況。</p></div></a>
+ <a href="#starter"><div class="card"><h3>2. 入門字詞</h3><p class="small muted">數字、顏色、大小形狀、遠近方位、多少、相反詞。最簡單、最常用的字。</p></div></a>
+ <a href="#daily"><div class="card"><h3>3. 日常單詞</h3><p class="small muted">稱謂、家人、時間、星期、動詞、形容詞、食物。</p></div></a>
+ <a href="#talk"><div class="card"><h3>4. 生活會話</h3><p class="small muted">打招呼、自我介紹、點餐、購物殺價、問路、叫車等情境對話。</p></div></a>
+ <a href="#travel"><div class="card"><h3>5. 旅遊單詞</h3><p class="small muted">交通、住宿、方向、用餐、購物付款與緊急狀況。</p></div></a>
 </div>
 <div class="note hidden" style="margin-top:20px;background:var(--ink2);color:var(--paper)" id="siteNote">建議改用網站版：<a style="color:inherit;font-weight:700" href="https://1shoya.github.io/vietnamese-study/">1shoya.github.io/vietnamese-study</a>。網站版有固定的越南語音檔，手機瀏覽器也能錄音檢測發音。</div>
 <div class="note" style="margin-top:20px" id="envNote"></div>
@@ -179,6 +180,7 @@ footer{color:var(--soft);font-size:14px;text-align:center;padding:30px 16px}
 </div></section>
 
 <!-- 日常、旅遊 -->
+<section class="view band" id="v-starter"><div class="wrap"><h1>入門字詞</h1><p class="muted">從最簡單的字開始：先按喇叭聽、再按麥克風跟讀，最後用「聽力小測驗」確認聽得懂。</p><div id="starterBox"></div></div></section>
 <section class="view band" id="v-daily"><div class="wrap"><h1>日常單詞</h1><div id="dailyBox"></div></div></section>
 <section class="view band" id="v-travel"><div class="wrap"><h1>旅遊單詞</h1><div id="travelBox"></div>
 <div class="note" style="margin-top:18px">越南緊急電話：公安（警察）113、消防 114、救護車 115。</div></div></section>
@@ -289,7 +291,7 @@ ba|三；（南部）爸爸|平聲
 bà|奶奶；女士|玄聲
 lá|葉子|銳聲
 lạ|陌生、奇怪|重聲`)}]},
-{k:'daily',name:'日常單詞',cats:[
+{k:'starter',name:'入門字詞',cats:[
  {k:'num',n:'數字',items:P(`không|0
 một|1
 hai|2
@@ -302,14 +304,91 @@ tám|8
 chín|9
 mười|10
 mười một|11
+mười hai|12
 mười lăm|15|十以上的 5 念 lăm
 hai mươi|20|二十以上的「十」念 mươi（平聲）
 hai mươi mốt|21|二十以上的個位 1 念 mốt
 hai mươi tư|24|二十以上的個位 4 常念 tư
+hai mươi lăm|25
+ba mươi|30
+năm mươi|50
+chín mươi chín|99
 một trăm|100
+một trăm linh năm|105|百位後面的 0 北部說 linh，南部說 lẻ
+hai trăm|200
 một nghìn|1,000|南部說 một ngàn
+mười nghìn|10,000
 một trăm nghìn|100,000|常見的越盾面額
-một triệu|1,000,000`)},
+một triệu|1,000,000
+thứ nhất|第一|只有「第一」用 nhất，其他是 thứ ＋ 數字
+thứ hai|第二`)},
+ {k:'color',n:'顏色',items:P(`màu|顏色
+màu gì?|什麼顏色？
+đỏ|紅色
+cam|橘色
+vàng|黃色
+xanh lá cây|綠色|xanh 單獨用可指綠或藍，看上下文
+xanh dương|藍色|也說 xanh da trời
+tím|紫色
+hồng|粉紅色
+trắng|白色
+đen|黑色
+nâu|棕色
+xám|灰色`)},
+ {k:'size',n:'大小形狀',items:P(`to|大
+lớn|大；（年紀）大
+nhỏ|小
+bé|小|北部常用，也指小孩
+cao|高
+thấp|矮；低
+dài|長
+ngắn|短
+rộng|寬
+hẹp|窄
+dày|厚
+mỏng|薄
+nặng|重
+nhẹ|輕
+tròn|圓
+vuông|方`)},
+ {k:'pos',n:'遠近方位',items:P(`gần|近
+xa|遠
+ở đây|在這裡
+ở đó|在那裡
+kia|那（較遠的）
+trên|上面
+dưới|下面
+trong|裡面
+ngoài|外面
+trước|前面
+sau|後面
+bên cạnh|旁邊
+giữa|中間
+bên trái|左邊
+bên phải|右邊`)},
+ {k:'qty',n:'多少數量',items:P(`nhiều|多
+ít|少
+một chút|一點點
+vài|幾個
+tất cả|全部
+mỗi|每
+nửa|一半
+thêm|再加；更多`)},
+ {k:'opp',n:'相反詞',items:P(`nóng|熱
+lạnh|冷
+nhanh|快
+chậm|慢
+mới|新
+cũ|舊
+sạch|乾淨
+bẩn|髒|南部說 dơ
+sáng|亮
+tối|暗
+đúng|對
+sai|錯
+dễ|容易
+khó|難`)}]},
+{k:'daily',name:'日常單詞',cats:[
  {k:'people',n:'人稱稱謂',items:P(`tôi|我（中性、正式）
 bạn|你；朋友（同輩）
 anh|哥哥；稱呼比自己大的男性
@@ -379,17 +458,10 @@ chờ|等|也說 đợi`)},
  {k:'adj',n:'形容詞',items:P(`tốt|好
 đẹp|漂亮
 ngon|好吃
-nóng|熱
-lạnh|冷
-to|大|也說 lớn
-nhỏ|小
-nhiều|多
-ít|少
 đắt|貴|南部說 mắc
 rẻ|便宜
-nhanh|快
-chậm|慢
 vui|開心
+buồn|難過
 mệt|累
 đói|餓
 no|飽
@@ -410,18 +482,7 @@ tôm|蝦
 trứng|蛋
 rau|蔬菜
 trái cây|水果|北部常說 hoa quả
-bia|啤酒`)},
- {k:'color',n:'顏色',items:P(`màu|顏色
-đỏ|紅色
-vàng|黃色
-xanh lá cây|綠色
-xanh dương|藍色|也說 xanh da trời
-trắng|白色
-đen|黑色
-hồng|粉紅色
-tím|紫色
-nâu|棕色
-xám|灰色`)}]},
+bia|啤酒`)}]},
 {k:'travel',name:'旅遊單詞',cats:[
  {k:'trans',n:'交通',items:P(`sân bay|機場
 máy bay|飛機
@@ -540,17 +601,18 @@ TALK.forEach(d=>d.lines=d.lines.map(x=>({who:x.vi,vi:x.zh,zh:x.n})));
 const CARDS=[];const BYID={};
 MODS.forEach(m=>m.cats.forEach(c=>c.items.forEach(it=>{const id=m.k+':'+it.vi;if(BYID[id])return;const o={id,mod:m.k,cat:c.k,...it};CARDS.push(o);BYID[id]=o})));
 TALK.forEach(d=>d.lines.forEach(l=>{const id='talk:'+l.vi;if(BYID[id])return;const o={id,mod:'talk',cat:d.k,vi:l.vi,zh:l.zh,n:''};CARDS.push(o);BYID[id]=o}));
-const MODNAME={basic:'發音基礎',daily:'日常單詞',talk:'生活會話',travel:'旅遊單詞'};
+const MODNAME={basic:'發音基礎',starter:'入門字詞',daily:'日常單詞',talk:'生活會話',travel:'旅遊單詞'};
 
 /* ========== 儲存 ========== */
 const KEY='vnlearn-v1';
-let S={cards:{},pron:{},day:{d:'',nw:0,rv:0},streak:{last:'',n:0},opt:{dir:'vz',perDay:10,mods:['basic','daily','talk','travel'],slow:false}};
+let S={cards:{},pron:{},day:{d:'',nw:0,rv:0},streak:{last:'',n:0},opt:{dir:'vz',perDay:10,mods:['basic','starter','daily','talk','travel'],slow:false}};
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S={...S,...o,opt:{...S.opt,...(o.opt||{})}}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const sod=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
 function rollDay(){if(S.day.d!==today()){S.day={d:today(),nw:0,rv:0};save()}}
 rollDay();
+if(!S.opt.v2){if(!S.opt.mods.includes('starter'))S.opt.mods.splice(1,0,'starter');S.opt.v2=1;save()}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -736,7 +798,8 @@ $('recPlay').onclick=e=>{if(recUrl)playFile(recUrl,false,e.currentTarget)};
 function status(id){const c=S.cards[id];if(!c)return '<span class="pill">新</span>';return c.iv>=21?'<span class="pill good">已熟</span>':'<span class="pill mid">學習中</span>'}
 const pronPill=id=>S.pron[id]!=null?` <span class="pill ${S.pron[id]>=90?'good':S.pron[id]>=60?'mid':''}">發音 ${S.pron[id]}</span>`:'';
 const acts=id=>`<div class="acts"><button class="ic" data-say="${esc(id)}" aria-label="播放">${ICON.spk}</button><button class="ic" data-pron="${esc(id)}" aria-label="發音檢測">${ICON.mic}</button></div>`;
-const itemHTML=c=>`<div class="item"><div class="w vi">${esc(c.vi)}</div>${acts(c.id)}<div class="z">${esc(c.zh)} <span data-st="${esc(c.id)}">${status(c.id)}${pronPill(c.id)}</span></div>${c.n?`<div class="n">${esc(c.n)}</div>`:''}</div>`;
+const SW={'đỏ':'#d62828','cam':'#f28c28','vàng':'#f5c518','xanh lá cây':'#2a9d4b','xanh dương':'#1f6fd1','tím':'#7b3fbf','hồng':'#f48fb1','trắng':'#ffffff','đen':'#111111','nâu':'#7a4a2a','xám':'#8a8a8a'};
+const itemHTML=c=>`<div class="item"><div class="w vi">${SW[c.vi]&&c.mod==='starter'?`<span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${SW[c.vi]};border:1px solid var(--line);vertical-align:-2px;margin-right:8px"></span>`:''}${esc(c.vi)}</div>${acts(c.id)}<div class="z">${esc(c.zh)} <span data-st="${esc(c.id)}">${status(c.id)}${pronPill(c.id)}</span></div>${c.n?`<div class="n">${esc(c.n)}</div>`:''}</div>`;
 function refreshPills(){document.querySelectorAll('[data-st]').forEach(e=>{const id=e.dataset.st;e.innerHTML=status(id)+pronPill(id)})}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){const id=s.dataset.say;say(BYID[id]?BYID[id].vi:id.replace(/^[a-z]+:/,''),undefined,s);return}
  const p=e.target.closest('[data-pron]');if(p){openPron(p.dataset.pron);return}
@@ -744,7 +807,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(
 
 function vocabBox(mk,box){
  const m=MODS.find(x=>x.k===mk);let cat='all',q='';
- box.innerHTML=`<div class="row" style="margin-bottom:10px"><input type="search" placeholder="搜尋越文或中文（可不打聲調）" aria-label="搜尋" style="flex:1;min-width:200px"><button class="pri" data-drill>用這一類練記憶卡</button></div><div class="chips"></div><div class="list"></div>`;
+ box.innerHTML=`<div class="row" style="margin-bottom:10px"><input type="search" placeholder="搜尋越文或中文（可不打聲調）" aria-label="搜尋" style="flex:1;min-width:200px"><button class="pri" data-drill>用這一類練記憶卡</button><button data-quiz>聽力小測驗</button></div><div class="chips"></div><div class="card hidden" data-qbox style="margin-top:10px"></div><div class="list"></div>`;
  const chips=box.querySelector('.chips'),list=box.querySelector('.list');
  const drawChips=()=>chips.innerHTML=[['all','全部']].concat(m.cats.map(c=>[c.k,c.n+' '+c.items.length])).map(([k,n])=>`<button data-c="${k}" class="${k===cat?'on':''}">${esc(n)}</button>`).join('');
  const plain=s=>noTone(s.toLowerCase()).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
@@ -753,6 +816,22 @@ function vocabBox(mk,box){
  chips.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawChips();draw()};
  box.querySelector('input').oninput=e=>{q=e.target.value.trim();draw()};
  box.querySelector('[data-drill]').onclick=()=>{startDrill(c=>c.mod===mk&&(cat==='all'||c.cat===cat),(cat==='all'?m.name:m.cats.find(c=>c.k===cat).n))};
+ const qb=box.querySelector('[data-qbox]');let qn=0,qok=0,qa=null;
+ const pool=()=>CARDS.filter(c=>c.mod===mk&&(cat==='all'||c.cat===cat));
+ const ask=()=>{const P=pool();if(P.length<4){qb.innerHTML='<p>這一類字太少，請選「全部」再測。</p>';return}
+  const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  qa=P[Math.floor(Math.random()*P.length)];const ch=sh([qa,...sh(P.filter(c=>c!==qa&&c.zh!==qa.zh)).slice(0,3)]);
+  qb.innerHTML=`<div class="row" style="justify-content:space-between"><b>聽到的是哪一個意思？</b><span class="pill">${qok} / ${qn}</span></div>
+  <div class="row" style="margin:8px 0"><button class="ic" data-qplay aria-label="再聽一次">${ICON.spk}</button><button data-qslow>慢速</button><button data-qend>結束測驗</button></div>
+  <div class="tonekeys">${ch.map(c=>`<button data-qc="${esc(c.id)}">${esc(c.zh)}</button>`).join('')}</div><p data-qmsg style="min-height:1.6em;font-weight:600;margin:8px 0 0"></p>`;
+  say(qa.vi,false)};
+ box.querySelector('[data-quiz]').onclick=()=>{qn=0;qok=0;qb.classList.remove('hidden');ask();qb.scrollIntoView({block:'nearest'})};
+ qb.onclick=e=>{const t=e.target.closest('button');if(!t||!qa)return;
+  if(t.dataset.qplay!=null)return say(qa.vi,false,t);if(t.dataset.qslow!=null)return say(qa.vi,true,t);if(t.dataset.qend!=null){qb.classList.add('hidden');qa=null;return}
+  if(t.dataset.qc){if(qb.dataset.done)return;qb.dataset.done=1;qn++;const ok=t.dataset.qc===qa.id;if(ok)qok++;
+   t.style.borderColor=ok?'var(--ok)':'var(--red)';t.style.color=ok?'var(--ok)':'var(--red)';
+   qb.querySelector('[data-qmsg]').innerHTML=(ok?'<span style="color:var(--ok)">答對了！</span> ':'<span style="color:var(--red)">不對喔，</span> ')+'<span class="vi">'+esc(qa.vi)+'</span>＝'+esc(qa.zh);
+   setTimeout(()=>{delete qb.dataset.done;ask()},ok?1200:2400)}};
  drawChips();draw();
 }
 
@@ -869,13 +948,13 @@ function updHome(){const c=counts();$('hDue').textContent=c.due;$('hNew').textCo
   return `<div><div class="row small" style="justify-content:space-between"><span>${n}</span><span class="muted">${seen} / ${all.length}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('')}
 
 /* ========== 路由 ========== */
-const VIEWS=['home','sounds','daily','talk','travel','review'];
+const VIEWS=['home','sounds','starter','daily','talk','travel','review'];
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';
  VIEWS.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
  document.querySelectorAll('#nav a').forEach(x=>{if(x.getAttribute('href')==='#'+h)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  if(h==='home')updHome();if(h==='review'&&!drill&&!cur){Q=buildQueue();next()}
  if(h==='home'||h==='sounds')requestAnimationFrame(drawTones);refreshPills();window.scrollTo(0,0)}
-vocabBox('daily',$('dailyBox'));vocabBox('travel',$('travelBox'));
+vocabBox('starter',$('starterBox'));vocabBox('daily',$('dailyBox'));vocabBox('travel',$('travelBox'));
 window.addEventListener('hashchange',route);route();envNote();
 if(location.search.includes('dumptexts')){const T=new Set(['xin chào']);CARDS.forEach(c=>T.add(c.vi));ALPHA.forEach(a=>T.add(a[2]));DIG.forEach(a=>T.add(a[2]));FIN.forEach(a=>T.add(a[1]));TQ.flat().forEach(w=>T.add(w));TONES.forEach(t=>T.add(t.ex));const pre=document.createElement('pre');pre.id='dumpTexts';pre.textContent=JSON.stringify([...T]);document.body.appendChild(pre)}
 }
